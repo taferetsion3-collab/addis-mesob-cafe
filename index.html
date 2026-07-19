@@ -113,25 +113,34 @@ function orderFood(foodName, price) {
     document.getElementById("food").value = foodName + " - " + price + " Birr";
     document.getElementById("order").scrollIntoView();
 }
-
+<script>
 function submitOrder() {
 
     let name = document.getElementById("name").value;
     let phone = document.getElementById("phone").value;
-    let food = document.getElementById("food").value;
     let payment = document.getElementById("payment").value;
 
-    let message =
-    "New Order - Addis Mesob Cafe\n\n" +
-    "Name: " + name + "\n" +
-    "Phone: " + phone + "\n" +
-    "Food: " + food + "\n" +
-    "Payment: " + payment;
+    let foods = [];
+    document.querySelectorAll('input[type="checkbox"]:checked')
+    .forEach(el => foods.push(el.value));
 
-    let whatsappNumber = "251955905867";
+    let food = foods.join(", ");
 
-    let url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+    if(name === "" || phone === "" || food === "") {
+        alert("Fill all fields");
+        return;
+    }
 
-    window.open(url, "_blank");
+    let message = 
+"🧾 NEW ORDER\n\n" +
+"👤 Name: " + name + "\n" +
+"📞 Phone: " + phone + "\n" +
+"🍽 Food: " + food + "\n" +
+"💳 Payment: " + payment;
+
+    let whatsappURL = "https://wa.me/251955905867?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
 }
+</script>
 </script>
