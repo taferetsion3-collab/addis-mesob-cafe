@@ -55,3 +55,71 @@
 
 </body>
 </html>
+<section id="menu">
+    <h2>Our Menu</h2>
+
+    <div class="food">
+        <h3>Firfir</h3>
+        <p>Price: 80 Birr</p>
+        <button onclick="orderFood('Firfir', 80)">Order Now</button>
+    </div>
+
+    <div class="food">
+        <h3>Shiro Feses</h3>
+        <p>Price: 80 Birr</p>
+        <button onclick="orderFood('Shiro Feses', 80)">Order Now</button>
+    </div>
+
+    <div class="food">
+        <h3>Tegabino</h3>
+        <p>Price: 80 Birr</p>
+        <button onclick="orderFood('Tegabino', 80)">Order Now</button>
+    </div>
+
+</section>
+
+<section id="order">
+    <h2>Order Form</h2>
+
+    <form>
+        <label>Customer Name:</label><br>
+        <input type="text" id="name" placeholder="Your name"><br><br>
+
+        <label>Phone Number:</label><br>
+        <input type="text" id="phone" placeholder="Your phone"><br><br>
+
+        <label>Food:</label><br>
+        <input type="text" id="food" readonly><br><br>
+
+        <label>Payment Method:</label><br>
+        <select id="payment">
+            <option>Telebirr</option>
+            <option>CBE Birr</option>
+            <option>Cash</option>
+        </select><br><br>
+
+        <button type="button" onclick="submitOrder()">Submit Order</button>
+    </form>
+</section>
+
+<script>
+function orderFood(foodName, price) {
+    document.getElementById("food").value = foodName + " - " + price + " Birr";
+    document.getElementById("order").scrollIntoView();
+}
+
+function submitOrder() {
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let food = document.getElementById("food").value;
+    let payment = document.getElementById("payment").value;
+
+    alert(
+        "Order Received!\n\n" +
+        "Name: " + name +
+        "\nPhone: " + phone +
+        "\nFood: " + food +
+        "\nPayment: " + payment
+    );
+}
+</script>
