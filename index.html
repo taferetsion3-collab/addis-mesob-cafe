@@ -120,12 +120,18 @@ function submitOrder() {
     let food = document.getElementById("food").value;
     let payment = document.getElementById("payment").value;
 
-    alert(
-        "Order Received!\n\n" +
-        "Name: " + name +
-        "\nPhone: " + phone +
-        "\nFood: " + food +
-        "\nPayment: " + payment
+    let message =
+    "New Order - Addis Mesob Cafe%0A%0A" +
+    "Name: " + name + "%0A" +
+    "Phone: " + phone + "%0A" +
+    "Food: " + food + "%0A" +
+    "Payment: " + payment;
+
+    let whatsappNumber = "251955905867";
+
+    window.open(
+        "https://wa.me/" + whatsappNumber + "?text=" + message,
+        "_blank"
     );
 }
 </script>
