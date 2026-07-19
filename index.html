@@ -91,17 +91,23 @@
         <label>Food:</label><br>
         <input type="text" id="food" readonly><br><br>
 
-        <label>Payment Method:</label><br>
-        <select id="payment">
-            <option>Telebirr</option>
-            <option>CBE Birr</option>
-            <option>Cash</option>
-        </select><br><br>
+        
 
         <button type="button" onclick="submitOrder()">Submit Order</button>
     </form>
 </section>
+<label>Payment Method:</label><br>
 
+<select id="payment">
+    <option>Telebirr</option>
+    <option>CBE Birr</option>
+    <option>Cash</option>
+</select>
+
+<p>
+    <b>Telebirr:</b> 0967286270<br>
+    <b>CBE Birr:</b> 1000629403969
+</p>
 <script>
 function orderFood(foodName, price) {
     document.getElementById("food").value = foodName + " - " + price + " Birr";
