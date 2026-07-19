@@ -102,10 +102,6 @@
     <option>Telebirr</option>
     <option>CBE Birr</option>
     <option>Cash</option>
-    <select id="food">
-    <label><input type="checkbox" value="firfir"> Firfir</label><br>
-<label><input type="checkbox" value="shiro"> Shiro</label><br>
-<label><input type="checkbox" value="tegabino"> Tegabino</label><br>
 </select>
 
 <p>
@@ -118,33 +114,29 @@ function orderFood(foodName, price) {
     document.getElementById("order").scrollIntoView();
 }
 <script>
+function orderFood(foodName, price) {
+    document.getElementById("food").value = foodName + " - " + price + " Birr";
+    document.getElementById("order").scrollIntoView();
+}
+
 function submitOrder() {
 
     let name = document.getElementById("name").value;
     let phone = document.getElementById("phone").value;
+    let food = document.getElementById("food").value;
     let payment = document.getElementById("payment").value;
 
-    let foods = [];
-    document.querySelectorAll('input[type="checkbox"]:checked')
-    .forEach(el => foods.push(el.value));
+    let message =
+`🧾 NEW ORDER
 
-    let food = foods.join(", ");
-
-    if(name === "" || phone === "" || food === "") {
-        alert("Fill all fields");
-        return;
-    }
-
-    let message = 
-"🧾 NEW ORDER\n\n" +
-"👤 Name: " + name + "\n" +
-"📞 Phone: " + phone + "\n" +
-"🍽 Food: " + food + "\n" +
-"💳 Payment: " + payment;
+👤 Name: ${name}
+📞 Phone: ${phone}
+🍽 Food: ${food}
+💳 Payment: ${payment}
+`;
 
     let whatsappURL = "https://wa.me/251955905867?text=" + encodeURIComponent(message);
 
     window.open(whatsappURL, "_blank");
 }
-</script>
 </script>
