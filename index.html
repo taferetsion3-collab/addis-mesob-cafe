@@ -35,13 +35,23 @@
         <div class="item">
             <h3>Doro Wat</h3>
             <p>Spicy chicken stew</p>
+            <button onclick="order('Doro Wat')">Order Now</button>
         </div>
 
         <div class="item">
             <h3>Injera & Shiro</h3>
             <p>Traditional vegan dish</p>
+            <button onclick="order('Shiro')">Order Now</button>
         </div>
     </div>
+
+    <script>
+        function order(food) {
+            alert("You ordered: " + food);
+        }
+    </script>
+
+</body>
 
 </body>
 </html>
